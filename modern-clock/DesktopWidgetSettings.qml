@@ -76,14 +76,14 @@ ColumnLayout {
 
         // General Settings
         NHeader {
-            label: pluginApi?.tr("settings.menu.header")
+            label: "Widget Settings"
             visible: true
         }
         NToggle {
             checked: valueColourChoice
             defaultValue: valueColourChoice
-            description: pluginApi?.tr("settings.menu.colourToggle.description")
-            label: pluginApi?.tr("settings.menu.colourToggle.label")
+            description: "Toggle between Colour Picker or Colour Choice."
+            label: "Colour Selection Method"
 
             onToggled: checked => {
                 valueColourChoice = checked;
@@ -95,7 +95,7 @@ ColumnLayout {
             spacing: Style.marginS
 
             NLabel {
-                label: pluginApi?.tr("settings.font.fontOpacity")
+                label: "Font Opacity"
             }
             NValueSlider {
                 from: 0
@@ -113,8 +113,8 @@ ColumnLayout {
             spacing: Style.marginS
 
             NLabel {
-                label: pluginApi?.tr("settings.layout.extraHorizontalPadding.label")
-                description: pluginApi?.tr("settings.layout.extraHorizontalPadding.description")
+                label: "Extra Horizontal Padding"
+                description: "Adds space to both sides of the clock."
             }
             NValueSlider {
                 from: 0
@@ -138,7 +138,7 @@ ColumnLayout {
 
         // Day Settings
         NHeader {
-            label: pluginApi?.tr("settings.font.day.header")
+            label: "Day Settings"
             visible: true
         }
         RowLayout {
@@ -147,8 +147,8 @@ ColumnLayout {
             visible: !valueColourChoice
 
             NLabel {
-                description: pluginApi?.tr("settings.font.day.colour.description")
-                label: pluginApi?.tr("settings.font.day.colour.label")
+                description: "Sets day colour."
+                label: "Day Colour"
             }
             NColorPicker {
                 Layout.preferredHeight: Style.baseWidgetSize
@@ -164,8 +164,8 @@ ColumnLayout {
         NColorChoice {
             currentKey: valueDayColourChoice
             defaultValue: widgetSettings?.data?.dayColourChoice
-            description: pluginApi?.tr("settings.font.day.colour.description")
-            label: pluginApi?.tr("settings.font.day.colour.label")
+            description: "Sets day colour."
+            label: "Day Colour"
             visible: valueColourChoice
 
             onSelected: function (color) {
@@ -176,13 +176,13 @@ ColumnLayout {
         NSearchableComboBox {
             Layout.fillWidth: true
             currentKey: valueCustomDayFont
-            description: I18n.tr("bar.clock.custom-font-description")
-            label: I18n.tr("bar.clock.custom-font-label")
+            description: "Select a custom font for the clock display."
+            label: "Custom font"
             minimumWidth: 300
             model: FontService.availableFonts
-            placeholder: I18n.tr("bar.clock.custom-font-placeholder")
+            placeholder: "Select custom font..."
             popupHeight: 420
-            searchPlaceholder: I18n.tr("bar.clock.custom-font-search-placeholder")
+            searchPlaceholder: "Search fonts..."
             visible: true
 
             onSelected: function (key) {
@@ -195,7 +195,7 @@ ColumnLayout {
             spacing: Style.marginS
 
             NLabel {
-                label: I18n.tr("panels.bar.appearance-font-scale-label") + ": " + valueDayFontSize.toFixed(1)
+                label: "Font scale: " + valueDayFontSize.toFixed(1)
             }
             NValueSlider {
                 from: 0.1
@@ -219,7 +219,7 @@ ColumnLayout {
 
         // Date Settings
         NHeader {
-            label: pluginApi?.tr("settings.font.date.header")
+            label: "Date Settings"
             visible: true
         }
         RowLayout {
@@ -228,8 +228,8 @@ ColumnLayout {
             visible: !valueColourChoice
 
             NLabel {
-                description: pluginApi?.tr("settings.font.date.colour.description")
-                label: pluginApi?.tr("settings.font.date.colour.label")
+                description: "Sets date colour."
+                label: "Date Colour"
             }
             NColorPicker {
                 Layout.preferredHeight: Style.baseWidgetSize
@@ -245,8 +245,8 @@ ColumnLayout {
         NColorChoice {
             currentKey: valueDateColourChoice
             defaultValue: widgetSettings?.data?.dateColourChoice
-            description: pluginApi?.tr("settings.font.date.colour.description")
-            label: pluginApi?.tr("settings.font.date.colour.label")
+            description: "Sets date colour."
+            label: "Date Colour"
             visible: valueColourChoice
 
             onSelected: function (color) {
@@ -257,13 +257,13 @@ ColumnLayout {
         NSearchableComboBox {
             Layout.fillWidth: true
             currentKey: valueCustomDateFont
-            description: I18n.tr("bar.clock.custom-font-description")
-            label: I18n.tr("bar.clock.custom-font-label")
+            description: "Select a custom font for the clock display."
+            label: "Custom font"
             minimumWidth: 300
             model: FontService.availableFonts
-            placeholder: I18n.tr("bar.clock.custom-font-placeholder")
+            placeholder: "Select custom font..."
             popupHeight: 420
-            searchPlaceholder: I18n.tr("bar.clock.custom-font-search-placeholder")
+            searchPlaceholder: "Search fonts..."
             visible: true
 
             onSelected: function (key) {
@@ -276,7 +276,7 @@ ColumnLayout {
             spacing: Style.marginS
 
             NLabel {
-                label: I18n.tr("panels.bar.appearance-font-scale-label") + ": " + valueDateFontSize.toFixed(1)
+                label: "Font scale: " + valueDateFontSize.toFixed(1)
             }
             NValueSlider {
                 from: 0.1
@@ -300,7 +300,7 @@ ColumnLayout {
 
         // Time Settings
         NHeader {
-            label: pluginApi?.tr("settings.font.time.header")
+            label: "Time Settings"
             visible: true
         }
         RowLayout {
@@ -309,8 +309,8 @@ ColumnLayout {
             visible: !valueColourChoice
 
             NLabel {
-                description: pluginApi?.tr("settings.font.time.colour.description")
-                label: pluginApi?.tr("settings.font.time.colour.label")
+                description: "Sets time colour."
+                label: "Time Colour"
             }
             NColorPicker {
                 Layout.preferredHeight: Style.baseWidgetSize
@@ -326,8 +326,8 @@ ColumnLayout {
         NColorChoice {
             currentKey: valueTimeColourChoice
             defaultValue: widgetSettings?.data?.timeColourChoice
-            description: pluginApi?.tr("settings.font.time.colour.description")
-            label: pluginApi?.tr("settings.font.time.colour.label")
+            description: "Sets time colour."
+            label: "Time Colour"
             visible: valueColourChoice
 
             onSelected: function (color) {
@@ -338,13 +338,13 @@ ColumnLayout {
         NSearchableComboBox {
             Layout.fillWidth: true
             currentKey: valueCustomTimeFont
-            description: I18n.tr("bar.clock.custom-font-description")
-            label: I18n.tr("bar.clock.custom-font-label")
+            description: "Select a custom font for the clock display."
+            label: "Custom font"
             minimumWidth: 300
             model: FontService.availableFonts
-            placeholder: I18n.tr("bar.clock.custom-font-placeholder")
+            placeholder: "Select custom font..."
             popupHeight: 420
-            searchPlaceholder: I18n.tr("bar.clock.custom-font-search-placeholder")
+            searchPlaceholder: "Search fonts..."
             visible: true
 
             onSelected: function (key) {
@@ -357,7 +357,7 @@ ColumnLayout {
             spacing: Style.marginS
 
             NLabel {
-                label: I18n.tr("panels.bar.appearance-font-scale-label") + ": " + valueTimeFontSize.toFixed(1)
+                label: "Font scale: " + valueTimeFontSize.toFixed(1)
             }
             NValueSlider {
                 from: 0.1

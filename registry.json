@@ -784,7 +784,7 @@
     {
       "id": "modern-clock",
       "name": "Modern Clock",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "official": false,
       "author": "Screamified",
       "description": "A Modern looking clock desktop widget that will tell you the time. (duh)",
