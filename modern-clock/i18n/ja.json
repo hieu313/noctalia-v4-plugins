@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "フォントの透明度"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "追加の水平余白",
+        "description": "時計の両側に余白を追加します。"
+      }
     }
   }
 }

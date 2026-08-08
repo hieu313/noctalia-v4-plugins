@@ -27,6 +27,7 @@
       "customDateFont": "",
       "customTimeFont": "",
       "textOpacity": 1,
+      "extraHorizontalPadding": 0,
       "colourChoice": true
     }
   }

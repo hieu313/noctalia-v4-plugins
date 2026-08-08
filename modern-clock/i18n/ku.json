@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Şefafiya nivîsê"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Paddinga horizontî ya zêde",
+        "description": "Li her du aliyan saziyê li saetê zêde dike."
+      }
     }
   }
 }

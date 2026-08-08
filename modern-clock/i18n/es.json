@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Opacidad de la fuente"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Relleno horizontal adicional",
+        "description": "Añade espacio a ambos lados del reloj."
+      }
     }
   }
 }

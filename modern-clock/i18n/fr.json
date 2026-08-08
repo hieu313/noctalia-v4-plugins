@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Opacité de la police"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Marges horizontales supplémentaires",
+        "description": "Ajoute de l'espace de chaque côté de l'horloge."
+      }
     }
   }
 }

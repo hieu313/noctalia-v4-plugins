@@ -16,6 +16,7 @@ ColumnLayout {
 
     property bool valueColourChoice: widgetSettings?.data?.colourChoice ?? defaults.colourChoice
     property real valueTextOpacity: widgetSettings?.data?.textOpacity ?? defaults.textOpacity
+    property real valueExtraHorizontalPadding: widgetSettings?.data?.extraHorizontalPadding ?? defaults.extraHorizontalPadding ?? 0
 
     // Day
     property string valueCustomDayFont: widgetSettings?.data?.customDayFont ?? defaults.customDayFont
@@ -55,6 +56,7 @@ ColumnLayout {
         widgetSettings.data.dateFontSize = root.valueDateFontSize;
         widgetSettings.data.timeFontSize = root.valueTimeFontSize;
         widgetSettings.data.textOpacity = root.valueTextOpacity;
+        widgetSettings.data.extraHorizontalPadding = root.valueExtraHorizontalPadding;
 
         widgetSettings.save();
 
@@ -102,6 +104,26 @@ ColumnLayout {
 
                 onMoved: function (value) {
                     valueTextOpacity = value;
+                    saveSettings();
+                }
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Style.marginS
+
+            NLabel {
+                label: pluginApi?.tr("settings.layout.extraHorizontalPadding.label")
+                description: pluginApi?.tr("settings.layout.extraHorizontalPadding.description")
+            }
+            NValueSlider {
+                from: 0
+                to: 200
+                value: valueExtraHorizontalPadding
+                stepSize: 1
+
+                onMoved: function (value) {
+                    valueExtraHorizontalPadding = value;
                     saveSettings();
                 }
             }
@@ -223,8 +245,8 @@ ColumnLayout {
         NColorChoice {
             currentKey: valueDateColourChoice
             defaultValue: widgetSettings?.data?.dateColourChoice
-            description: pluginApi?.tr("settings.font.day.colour.description")
-            label: pluginApi?.tr("settings.font.day.colour.label")
+            description: pluginApi?.tr("settings.font.date.colour.description")
+            label: pluginApi?.tr("settings.font.date.colour.label")
             visible: valueColourChoice
 
             onSelected: function (color) {
@@ -304,8 +326,8 @@ ColumnLayout {
         NColorChoice {
             currentKey: valueTimeColourChoice
             defaultValue: widgetSettings?.data?.timeColourChoice
-            description: pluginApi?.tr("settings.font.day.colour.description")
-            label: pluginApi?.tr("settings.font.day.colour.label")
+            description: pluginApi?.tr("settings.font.time.colour.description")
+            label: pluginApi?.tr("settings.font.time.colour.label")
             visible: valueColourChoice
 
             onSelected: function (color) {

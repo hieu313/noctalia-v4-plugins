@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Schriftdeckkraft"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Zusätzlicher horizontaler Innenabstand",
+        "description": "Fügt auf beiden Seiten der Uhr Platz hinzu."
+      }
     }
   }
 }

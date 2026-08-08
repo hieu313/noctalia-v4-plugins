@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "字体不透明度"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "额外水平内边距",
+        "description": "在时钟两侧增加留白。"
+      }
     }
   }
 }

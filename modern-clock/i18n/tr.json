@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Yazı tipi şeffaflığı"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Ek yatay dolgu",
+        "description": "Saatin her iki tarafına boşluk ekler."
+      }
     }
   }
 }

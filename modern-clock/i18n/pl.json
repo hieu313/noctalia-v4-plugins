@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Przezroczystość czcionki"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Dodatkowe poziome wypełnienie",
+        "description": "Dodaje przestrzeń po obu stronach zegara."
+      }
     }
   }
 }

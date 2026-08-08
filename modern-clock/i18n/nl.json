@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Lettertypeopaciteit"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Extra horizontale opvulling",
+        "description": "Voegt ruimte toe aan beide kanten van de klok."
+      }
     }
   }
 }

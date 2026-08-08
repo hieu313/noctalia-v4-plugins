@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Opacità del carattere"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "Spaziatura orizzontale aggiuntiva",
+        "description": "Aggiunge spazio a entrambi i lati dell'orologio."
+      }
     }
   }
 }

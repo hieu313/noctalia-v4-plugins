@@ -37,27 +37,47 @@ DraggableDesktopWidget {
   readonly property real timeFontSize: widgetData?.timeFontSize ?? 1.0
 
   readonly property real textOpacity: widgetData?.textOpacity ?? 1.0
+  readonly property real extraHorizontalPadding: widgetData?.extraHorizontalPadding ?? 0
   readonly property real contentPadding: Math.round(Style.marginL * widgetScale)
+  readonly property real contentHorizontalPadding: contentPadding + Math.round(extraHorizontalPadding * widgetScale)
+  readonly property real contentSpacing: Math.round(Style.marginS * widgetScale)
 
-  // Width = Max(FontWidth) + padding
-  implicitWidth: Math.round(Math.max(
-      (Style.fontSizeXXL * dayFontSize) * 9,   
-      (Style.fontSizeM * dateFontSize) * 11, 
-      (Style.fontSizeM * timeFontSize) * 10
-  ) * widgetScale + (contentPadding * 2))
+  // Measure rendered text instead of estimating from character counts. This keeps
+  // independently scaled lines from being clipped by their containing widget.
+  implicitWidth: Math.ceil(Math.max(dayMetrics.width, dateMetrics.width, timeMetrics.width)
+                            + (contentHorizontalPadding * 2))
 
-// Height = sum of fontSize + spacings + margins
-  implicitHeight: Math.round((
-      ((Style.fontSizeXXL * dayFontSize) + 
-       (Style.fontSizeM * dateFontSize) + 
-       (Style.fontSizeM * timeFontSize)) 
-      * widgetScale * 1.4 // distance between lines of text
-  ) + (Style.marginS * 2) + (contentPadding * 2))
+  implicitHeight: Math.ceil(dayMetrics.height + dateMetrics.height + timeMetrics.height
+                            + (contentSpacing * 2) + (contentPadding * 2))
+
+  TextMetrics {
+    id: dayMetrics
+    text: timeNowFormat("dddd").toUpperCase()
+    font.family: root.customDayFont
+    font.pointSize: (Style.fontSizeXXL * root.dayFontSize) * root.widgetScale
+  }
+
+  TextMetrics {
+    id: dateMetrics
+    text: timeNowFormat("dd MMM yyyy").toUpperCase()
+    font.family: root.customDateFont
+    font.pointSize: (Style.fontSizeM * root.dateFontSize) * root.widgetScale
+  }
+
+  TextMetrics {
+    id: timeMetrics
+    text: "- " + timeNowFormat("h:mm AP") + " -"
+    font.family: root.customTimeFont
+    font.pointSize: (Style.fontSizeM * root.timeFontSize) * root.widgetScale
+  }
 
   ColumnLayout {
     anchors.fill: parent
-    anchors.margins: Style.marginL
-    spacing: Style.marginS
+    anchors.leftMargin: contentHorizontalPadding
+    anchors.rightMargin: contentHorizontalPadding
+    anchors.topMargin: contentPadding
+    anchors.bottomMargin: contentPadding
+    spacing: contentSpacing
 
     NText {
         opacity: textOpacity
@@ -65,7 +85,7 @@ DraggableDesktopWidget {
         font.pointSize: (Style.fontSizeXXL * dayFontSize) * widgetScale
         minimumPointSize: Style.fontSizeM * widgetScale
         color: dayColour
-        wrapMode: Text.WordWrap
+        wrapMode: Text.NoWrap
         Layout.alignment: Qt.AlignHCenter
         family: root.customDayFont ?? root.customFont
       }
@@ -76,7 +96,7 @@ DraggableDesktopWidget {
         font.pointSize: (Style.fontSizeM * dateFontSize) * widgetScale
         minimumPointSize: Style.fontSizeM * widgetScale
         color: dateColour
-        wrapMode: Text.WordWrap
+        wrapMode: Text.NoWrap
         Layout.alignment: Qt.AlignHCenter
         family: root.customDateFont ?? root.customFont
       }
@@ -87,7 +107,7 @@ DraggableDesktopWidget {
         font.pointSize: (Style.fontSizeM * timeFontSize) * widgetScale
         minimumPointSize: Style.fontSizeM * widgetScale
         color: timeColour
-        wrapMode: Text.WordWrap
+        wrapMode: Text.NoWrap
         Layout.alignment: Qt.AlignHCenter
         family: root.customTimeFont ?? root.customFont
       }

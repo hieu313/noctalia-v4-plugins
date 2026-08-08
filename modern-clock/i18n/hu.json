@@ -30,6 +30,12 @@
         }
       },
     "fontOpacity": "Betűtípus átlátszósága"
+    },
+    "layout": {
+      "extraHorizontalPadding": {
+        "label": "További vízszintes térköz",
+        "description": "Helyet ad az óra mindkét oldalán."
+      }
     }
   }
 }
