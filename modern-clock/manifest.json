@@ -1,7 +1,7 @@
 {
   "id": "modern-clock",
   "name": "Modern Clock",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minNoctaliaVersion": "4.1.2",
   "author": "Screamified",
   "license": "MIT",
@@ -28,6 +28,7 @@
       "customTimeFont": "",
       "textOpacity": 1,
       "extraHorizontalPadding": 0,
+      "use24Hour": true,
       "colourChoice": true
     }
   }

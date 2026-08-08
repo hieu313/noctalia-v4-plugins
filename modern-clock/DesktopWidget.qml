@@ -37,6 +37,10 @@ DraggableDesktopWidget {
   readonly property real timeFontSize: widgetData?.timeFontSize ?? 1.0
 
   readonly property real textOpacity: widgetData?.textOpacity ?? 1.0
+  readonly property bool use24Hour: widgetData?.use24Hour
+                                  ?? pluginApi?.manifest?.metadata?.defaultSettings?.use24Hour
+                                  ?? true
+  readonly property string timeText: "- " + timeNowFormat(use24Hour ? "HH:mm" : "h:mm AP") + " -"
   readonly property real extraHorizontalPadding: widgetData?.extraHorizontalPadding ?? 0
   readonly property real contentPadding: Math.round(Style.marginL * widgetScale)
   readonly property real contentHorizontalPadding: contentPadding + Math.round(extraHorizontalPadding * widgetScale)
@@ -66,7 +70,7 @@ DraggableDesktopWidget {
 
   TextMetrics {
     id: timeMetrics
-    text: "- " + timeNowFormat("h:mm AP") + " -"
+    text: root.timeText
     font.family: root.customTimeFont
     font.pointSize: (Style.fontSizeM * root.timeFontSize) * root.widgetScale
   }
@@ -103,7 +107,7 @@ DraggableDesktopWidget {
 
       NText {
         opacity: textOpacity
-        text: "- " + timeNowFormat("h:mm AP") + " -"
+        text: root.timeText
         font.pointSize: (Style.fontSizeM * timeFontSize) * widgetScale
         minimumPointSize: Style.fontSizeM * widgetScale
         color: timeColour

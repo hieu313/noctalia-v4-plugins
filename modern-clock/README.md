@@ -7,7 +7,7 @@ If any custom fonts used cause any issues, @screamified in the noctalia-shell di
 ## Features
 
 - **Desktop Widget**: Draggable clock widget that can be placed anywhere on your desktop and resized.
-- **Settings**: Configure the clock's font, size, colour, opacity, and extra horizontal padding.
+- **Settings**: Configure the clock's font, size, colour, opacity, extra horizontal padding, and 12/24-hour time format.
 
 ## Installation
 Only installation step is the Anurati font seen in the preview image. 

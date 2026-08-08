@@ -15,6 +15,7 @@ ColumnLayout {
     property string pluginName: "Modern Clock"
 
     property bool valueColourChoice: widgetSettings?.data?.colourChoice ?? defaults.colourChoice
+    property bool valueUse24Hour: widgetSettings?.data?.use24Hour ?? defaults.use24Hour ?? true
     property real valueTextOpacity: widgetSettings?.data?.textOpacity ?? defaults.textOpacity
     property real valueExtraHorizontalPadding: widgetSettings?.data?.extraHorizontalPadding ?? defaults.extraHorizontalPadding ?? 0
 
@@ -49,6 +50,7 @@ ColumnLayout {
         widgetSettings.data.dateColourChoice = root.valueDateColourChoice;
         widgetSettings.data.timeColourChoice = root.valueTimeColourChoice;
         widgetSettings.data.colourChoice = root.valueColourChoice;
+        widgetSettings.data.use24Hour = root.valueUse24Hour;
         widgetSettings.data.customDayFont = root.valueCustomDayFont;
         widgetSettings.data.customDateFont = root.valueCustomDateFont;
         widgetSettings.data.customTimeFont = root.valueCustomTimeFont;
@@ -87,6 +89,17 @@ ColumnLayout {
 
             onToggled: checked => {
                 valueColourChoice = checked;
+                saveSettings();
+            }
+        }
+        NToggle {
+            checked: valueUse24Hour
+            defaultValue: defaults.use24Hour ?? true
+            description: "Show 18:00 instead of 6:00 PM."
+            label: "24-hour clock"
+
+            onToggled: checked => {
+                valueUse24Hour = checked;
                 saveSettings();
             }
         }
