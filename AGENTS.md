@@ -265,6 +265,7 @@ NIconButtonHot {
 **Field rules:**
 - `id` must match the folder name
 - `version` starts at `1.0.0`; bump appropriately on updates
+- When the user asks to update an existing plugin, bump its version in both `<plugin-id>/manifest.json` and the matching entry in `registry.json`. The two versions must be identical.
 - `minNoctaliaVersion` — verify the features you use exist in that version
 - `repository` — always `https://github.com/noctalia-dev/noctalia-plugins` for PRs to this repo
 - `tags` — use only tags from [README.md](./README.md#tags); include compositor tags if compositor-specific
@@ -348,7 +349,7 @@ These are the most frequent issues in AI-generated plugin PRs:
 - [ ] Plugin tested with Noctalia Shell (`qs -c noctalia-shell`)
 - [ ] `manifest.json` is valid with all required fields
 - [ ] `id` matches folder name
-- [ ] `registry.json` is **not** included in the PR (auto-generated)
+- [ ] The plugin version in `registry.json` matches `<plugin-id>/manifest.json`
 - [ ] All user-facing strings use `pluginApi?.tr()` with translations in `i18n/`
 - [ ] Settings use the `cfg → defaults → hardcoded` fallback chain
 - [ ] `Settings.qml` exposes a `saveSettings()` function
