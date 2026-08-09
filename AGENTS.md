@@ -2,6 +2,10 @@
 
 Guidelines for AI tools contributing to the Noctalia Plugins repository. **Study the official plugins before writing code** — especially `hello-world` (minimal reference) and `timer` (complex example with shared state). Official plugins have `"official": true` in their manifest.
 
+## Scope of Reading
+
+Only read files, directories, URLs, or other resources explicitly mentioned in the user's current prompt. Do not inspect related project files or follow references in these instructions unless the user explicitly mentions them. This rule takes precedence over all other reading or research guidance in this file.
+
 ## Plugin API
 
 Every plugin component receives a `pluginApi` property. This is the core interface:

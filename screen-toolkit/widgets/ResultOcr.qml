@@ -30,7 +30,7 @@ Item {
         if (root.ocrEmail !== "") return "email"
         return "text"
     }
-    property string selectedTransLang: "en"
+    property string selectedTransLang: "vi"
     readonly property var transLangs: [
         { code: "en", name: "English"    }, { code: "ar", name: "Arabic"     },
         { code: "fr", name: "French"     }, { code: "es", name: "Spanish"    },

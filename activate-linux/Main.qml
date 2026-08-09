@@ -27,6 +27,8 @@ Item {
     model: Quickshell.screens // Display on all screens
 
     PanelWindow {
+      required property ShellScreen modelData
+      screen: modelData
 
       anchors { right: true; bottom: true }
       margins { right: 50; bottom: 50 }
@@ -58,4 +60,3 @@ Item {
     }
   }
 }
-
